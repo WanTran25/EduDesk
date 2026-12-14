@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Lora', 'Iowan Old Style', Georgia, serif;
+
+  --color-paper: var(--ed-paper);
+  --color-surface: var(--ed-surface);
+  --color-ink: var(--ed-ink);
+  --color-muted: var(--ed-muted);
+  --color-line: var(--ed-line);
+  --color-board: var(--ed-board);
+  --color-board-ink: var(--ed-board-ink);
+  --color-board-muted: var(--ed-board-muted);
+  --color-accent: var(--ed-accent);
+}
+
+/*
+ * Bảng màu lấy từ chất liệu của một góc học tập: giấy vở hơi ngả xanh,
+ * mực xanh rêu và tấm bảng xanh của lớp học.
+ */
+:root {
+  color-scheme: light;
+
+  --ed-paper: #f2f5f0;
+  --ed-surface: #ffffff;
+  --ed-ink: #17251f;
+  --ed-muted: #5e7168;
+  --ed-line: #d8e0d5;
+  --ed-accent: #2c6f58;
+
+  --ed-board: #1d4a3b;
+  --ed-board-ink: #eef5ea;
+  --ed-board-muted: #a9c3b3;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ed-paper: #101815;
+  --ed-surface: #16211c;
+  --ed-ink: #e8f0e9;
+  --ed-muted: #93a89b;
+  --ed-line: #2a3a31;
+  --ed-accent: #7fc9a8;
+
+  --ed-board: #0b120f;
+  --ed-board-ink: #e8f0e9;
+  --ed-board-muted: #7e9588;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--ed-accent) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ed-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Vở ô ly: lưới mảnh, đủ nhạt để nằm dưới chữ mà không tranh chấp. */
+@utility paper-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--ed-line) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--ed-line) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+/* Bảng xanh: nền phẳng có vệt phấn loang nhẹ ở góc trên. */
+@utility board-surface {
+  background-color: var(--ed-board);
+  background-image:
+    radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 0.09), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgb(0 0 0 / 0.18), transparent 70%);
+}

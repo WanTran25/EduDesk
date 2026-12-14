@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-2-openspec-plugin"],
+  "agent": {
+    "sdd-planner": { "model": "opencode/big-pickle" },
+    "sdd-coder": { "model": "opencode/deepseek-v4.1-flash-free" },
+    "sdd-reviewer": { "model": "opencode/big-pickle" },
+    "sdd-validator": { "model": "opencode/deepseek-v4.1-flash-free" },
+    "sdd-plan-reviewer": { "model": "opencode/nemotron-3.5-lightning-free" },
+    "sdd-explore": { "model": "opencode/nemotron-3.5-lightning-free" }
+  }
+}
