@@ -7,6 +7,7 @@ import {
   GridIcon,
   SparklesIcon,
 } from '@/components/icons'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { useUIStore } from '@/store/uiStore'
 
 const navItems = [
@@ -30,7 +31,7 @@ export function Sidebar() {
       />
 
       <aside
-        className={`board-surface fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col px-4 py-6 text-board-ink transition-transform duration-300 ease-out lg:translate-x-0 ${
+        className={`board-surface fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col overflow-y-auto px-4 py-6 text-board-ink transition-transform duration-300 ease-out lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -87,15 +88,18 @@ export function Sidebar() {
           </ul>
         </nav>
 
-        <div className="mt-6 space-y-3 border-t border-board-ink/15 pt-5">
-          <p className="flex items-start gap-2 text-xs leading-relaxed text-board-muted">
-            <span
-              aria-hidden="true"
-              className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-board-ink/60"
-            />
-            Dữ liệu chỉ lưu trên máy này.
-          </p>
-          <p className="text-xs text-board-muted/70">Bản khung v0.1</p>
+        <div className="mt-6 space-y-4 border-t border-board-ink/15 pt-5">
+          <ThemeToggle />
+          <div className="space-y-3">
+            <p className="flex items-start gap-2 text-xs leading-relaxed text-board-muted">
+              <span
+                aria-hidden="true"
+                className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-board-ink/60"
+              />
+              Dữ liệu chỉ lưu trên máy này.
+            </p>
+            <p className="text-xs text-board-muted/70">Bản khung v0.1</p>
+          </div>
         </div>
       </aside>
     </>
